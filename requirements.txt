@@ -1,0 +1,6 @@
+fastapi
+openai
+uvicorn # use to run fast api
+jinja2
+python-dotenv
+python-multipart 
