@@ -1,13 +1,12 @@
-# StudyBuddy AI
+# Nerva
 
-StudyBuddy AI is a polished Next.js + TypeScript study assistant that turns raw notes into:
+Nerva is a multi-page Next.js + TypeScript learning app instead of a single long study form.
 
-- summaries
-- key points
-- flashcards
-- quizzes
+The app is organized into three focused tools:
 
-It is designed for quick deployment on Vercel and keeps the original app's core workflow while upgrading the structure, UI, and API layer.
+- `Note Lab`: turn rough notes into clearer explanations, quiz prompts, flashcards, or memory hooks
+- `Revision Planner`: break a subject into realistic sessions based on your deadline and available study time
+- `Sprint Coach`: create one focused study session with a warm-up, focus block, recall check, and reset
 
 ## Stack
 
@@ -15,6 +14,7 @@ It is designed for quick deployment on Vercel and keeps the original app's core 
 - TypeScript
 - React 19
 - OpenAI Node SDK
+- Service-based API routes
 - Responsive custom CSS
 
 ## Getting started
@@ -43,8 +43,10 @@ npm run dev
 
 ## Environment variables
 
-- `OPENAI_API_KEY`: required
+- `OPENAI_API_KEY`: optional for the Note Lab AI output
 - `OPENAI_MODEL`: optional, defaults to `gpt-4o-mini`
+
+The planner and sprint tools have server-side fallback logic, and the Note Lab also falls back gracefully if no API key is present.
 
 ## Deploying to Vercel
 
@@ -57,14 +59,29 @@ npm run dev
 
 ```text
 app/
-  api/study/route.ts
+  api/lab/route.ts
+  api/planner/route.ts
+  api/sprint/route.ts
   globals.css
+  lab/page.tsx
   layout.tsx
   page.tsx
+  planner/page.tsx
+  sprint/page.tsx
 components/
-  studybuddy-app.tsx
+  app-shell.tsx
+  home-hub.tsx
+  note-lab-page.tsx
+  planner-page.tsx
+  render-rich-text.tsx
+  sprint-page.tsx
 lib/
-  study-config.ts
-  study-format.tsx
+  app-config.ts
+  utils.ts
+  server/
+    fallbacks.ts
+    openai.ts
+    study-service.ts
+    validators.ts
   types.ts
 ```

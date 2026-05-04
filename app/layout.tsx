@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 
+import { brand } from "@/lib/brand";
+
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "StudyBuddy AI",
-  description:
-    "StudyBuddy AI turns class notes into summaries, flashcards, key points, and quizzes in one polished study workspace.",
+  title: brand.name,
+  description: brand.description,
 };
 
 type RootLayoutProps = Readonly<{
@@ -15,7 +16,10 @@ type RootLayoutProps = Readonly<{
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <div className="site-backdrop" />
+        {children}
+      </body>
     </html>
   );
 }
